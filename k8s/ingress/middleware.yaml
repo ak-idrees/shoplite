@@ -1,0 +1,29 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: catalog-strip-prefix
+  namespace: shoplite
+spec:
+  stripPrefix:
+    prefixes:
+      - /api/catalog
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: inventory-strip-prefix
+  namespace: shoplite
+spec:
+  stripPrefix:
+    prefixes:
+      - /api/inventory
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: orders-strip-prefix
+  namespace: shoplite
+spec:
+  stripPrefix:
+    prefixes:
+      - /api/orders

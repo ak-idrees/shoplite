@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: shoplite
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      imagePullSecrets:
+        - name: ecr-registry-secret
+      containers:
+        - name: frontend
+          image: 836505524477.dkr.ecr.ap-southeast-2.amazonaws.com/shoplite/frontend@sha256:f3d1b60a9b66683fa8f57324ec069f6ad403e9b176555651423a3923bdfae9f0
+          ports:
+            - containerPort: 80
