@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loadgen
+  namespace: shoplite
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: loadgen
+  template:
+    metadata:
+      labels:
+        app: loadgen
+    spec:
+      containers:
+        - name: k6
+          image: grafana/k6:0.55.0
+          command:
+            - sh
+            - -c
+            - k6 run /scripts/loadtest.js; sleep 3600
+          envFrom:
+            - configMapRef:
+                name: loadgen-config
+          volumeMounts:
+            - name: loadgen-script
+              mountPath: /scripts
+              readOnly: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+      volumes:
+        - name: loadgen-script
+          configMap:
+            name: loadgen-script

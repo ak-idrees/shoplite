@@ -1,10 +1,10 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: orders
   namespace: shoplite
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: orders
@@ -44,3 +44,10 @@ spec:
               value: http://catalog-service:3000
             - name: INVENTORY_URL
               value: http://inventory-service:8081
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
